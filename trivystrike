@@ -18,9 +18,9 @@ if [[ ! -f "$CLUSTERS_FILE" ]]; then
     exit 1
 fi
 
-if [[ ! -x "/tmp/jq" ]]; then
-    echo "ERROR: /tmp/jq not found or not executable."
-    echo "Run: curl -Lo /tmp/jq https://github.com/stedolan/jq/releases/latest/download/jq-linux64 && chmod +x /tmp/jq"
+if [[ ! -x "jq" ]]; then
+    echo "ERROR: jq not found or not executable."
+    echo "Run: curl -Lo jq https://github.com/stedolan/jq/releases/latest/download/jq-linux64 && chmod +x jq"
     exit 1
 fi
 

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Usage: $0 <clusters_file.txt> <output.json|output.csv>
 # clusters_file.txt format: subscription_id|resource_group|cluster_name
-# without az tenet login, ACR Login and Docker login
+# without az tenant login, ACR Login and Docker login
 # Input is list of clusters and single output file for all the clusters
 
 # ---- Handle arguments ----
@@ -18,11 +18,7 @@ if [[ ! -f "$CLUSTERS_FILE" ]]; then
     exit 1
 fi
 
-if [[ ! -x "jq" ]]; then
-    echo "ERROR: jq not found or not executable."
-    echo "Run: curl -Lo jq https://github.com/stedolan/jq/releases/latest/download/jq-linux64 && chmod +x jq"
-    exit 1
-fi
+command -v jq >/dev/null 2>&1 || { echo "ERROR: jq not found."; exit 1; }
 
 if [[ "$OUTPUT_FILE" == *.json ]]; then
     FORMAT="json"
@@ -39,11 +35,11 @@ echo "Format        : $FORMAT"
 echo "=================================================="
 
 # ---- Prevent multiple instances ----
-LOCK="/tmp/trivy_scanner.lock"
+LOCK="/tmp/trivystrike.lock"
 if [[ -e "$LOCK" ]]; then
     PID=$(cat "$LOCK")
     # Check if PID is alive AND is actually this script
-    if kill -0 "$PID" 2>/dev/null && grep -q "trivy_scanner" /proc/"$PID"/cmdline 2>/dev/null; then
+    if kill -0 "$PID" 2>/dev/null && grep -q "$(basename "$0")" /proc/"$PID"/cmdline 2>/dev/null; then
         echo "ERROR: Script already running (PID $PID). Abort."
         echo "If this is incorrect, run: rm -f $LOCK"
         exit 1

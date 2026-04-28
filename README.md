@@ -1,9 +1,8 @@
-⚡ TrivyStrike
+# Trivystrike
 
-  Strike vulnerabilities across your AKS clusters
+  Strike vulnerabilities across your AKS clusters using automated image discovery and multi-cluster scanning powered by Trivy.
 
-🚀 Overview
-
+# Overview
 TrivyStrike is a Bash-based security automation tool designed to scan container images across multiple Azure Kubernetes Service (AKS) clusters using Trivy.
 
 It enables security engineers, DevSecOps teams, and penetration testers to identify vulnerable workloads at scale by automatically discovering images from running Kubernetes pods and performing vulnerability analysis.
@@ -26,11 +25,13 @@ It enables security engineers, DevSecOps teams, and penetration testers to ident
 - Trivy
 - jq
 
-▶️ Usage
-  chmod +x trivystrike.sh
-  ./trivystrike.sh clusters.txt output.csv
+# Usage
+ ```  chmod +x trivystrike.sh  ```
+ 
+ ```  ./trivystrike.sh clusters.txt output.csv  ```
 
-⚠️ Disclaimer
+
+# Disclaimer
 
 This project is not affiliated with Aqua Security or Trivy.
 Use responsibly in environments where you have proper authorization.

@@ -26,6 +26,10 @@ It enables security engineers, DevSecOps teams, and penetration testers to ident
 - Trivy
 - jq
 
+▶️ Usage
+  chmod +x trivystrike.sh
+  ./trivystrike.sh clusters.txt output.csv
+
 ⚠️ Disclaimer
 
 This project is not affiliated with Aqua Security or Trivy.

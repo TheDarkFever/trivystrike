@@ -1,0 +1,13 @@
+# Format:
+# <subscription_id>|<resource_group>|<cluster_name>
+
+# Production Environment
+11111111-aaaa-bbbb-cccc-111111111111|rg-prod-eastus|aks-prod-eastus
+11111111-aaaa-bbbb-cccc-111111111111|rg-prod-westus|aks-prod-westus
+
+# Staging Environment
+22222222-bbbb-cccc-dddd-222222222222|rg-staging|aks-staging
+
+# Development Environment
+33333333-cccc-dddd-eeee-333333333333|rg-dev|aks-dev
+33333333-cccc-dddd-eeee-333333333333|rg-testing|aks-testing
